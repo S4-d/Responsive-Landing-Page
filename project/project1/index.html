@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sugar Cloud — Cute Pastel Bakery</title>
+  
+  <!-- Cute Fonts: Fredoka & Varela Round -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Varela Round', sans-serif;
+      background-color: #FFFDF9;
+      color: #4A3B32;
+      line-height: 1.6;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* 2. Layout Container */
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 3. Navbar (Responsive without needing JS) */
+    header {
+      background-color: #FFF5F7;
+      border-bottom: 2px solid #ffc1cd;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      gap: 12px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      margin-right: auto;
+      font-size: 1.4rem;
+      color: #FF758F;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      color: #5C493E;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #FF758F;
+    }
+
+    .nav-btn {
+      background-color: #FF8FA3;
+      color: #FFFFFF !important;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.205);
+    }
+
+    .nav-btn:hover {
+      background-color: #FFFF;
+      color: #FF8FA3 !important;
+    }
+
+    /* 4. Hero Section */
+    .hero {
+      text-align: center;
+      padding: 64px 20px;
+      background: radial-gradient(circle at center, #fcd3db 0%, #FFFDF9 70%);
+    }
+
+    .hero .container{
+      position: relative;
+      z-index: 3;
+    }
+    .badge {
+      display: inline-block;
+      color: #6B5326;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-family: 'Fredoka', sans-serif;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      color: #4A3B32;
+      max-width: 680px;
+      margin: 0 auto 16px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #6E5A4F;
+      max-width: 540px;
+      margin: 0 auto 28px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background-color: #FF8FA3;
+      color: #FFFFFF;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.311);
+
+    }
+
+    .btn-primary:hover {
+      background-color: #FFFF;
+      color: #FF8FA3;
+    }
+    .macaron{
+      position: absolute;
+        top: 0px;
+        right: -60px;
+        width: 20rem;
+        height: 20rem;
+        transform: rotate(-10deg);
+        z-index: 1;
+    }
+    .cookie{
+        position: absolute;
+        top: 360px;
+        left: 20px;
+        width: 300px;
+        height: 300px;
+        transform: rotate(-10deg);
+        z-index: 1;
+    }
+    .cookie2{
+        position: absolute;
+        top: 230px;
+        left: -220px;
+        width: 370px;
+        height: 400px;
+        transform: rotate(-180deg);
+        z-index: 1;
+    }
+    
+    @media (max-width:780px){
+      .macaron{
+        height:15rem;
+        width: 15rem;
+      }
+        .cookie{
+            width: 250px;
+            height:250px;
+            margin-bottom: 8px;
+        }
+        .cookie2{
+            width: 350px;
+            height:350px;
+            margin-bottom: 8px;
+        }
+    }
+
+    /* Treats / Features Grid */
+    .section {
+    background-color: #4A3B32;
+      padding: 60px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: #FFD1DC;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #b4929a;
+      margin-bottom: 40px;
+      font-size: 1rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background-color: #FFFFFF;
+      border: 2px solid #ff859e;
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      background-color: #FFF5F7;
+      width: 72px;
+      height: 72px;
+      line-height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+    }
+    .card-icon img {
+        width:62px;
+        height: 62px;
+        object-fit: contain;
+    }
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+      color: #4A3B32;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #6E5A4F;
+    }
+
+    /* Story Banner */
+    .story-box {
+  
+      background-color: #FFD1DC;
+      border: 2px solid #fd7994;
+      border-radius: 28px;
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .story-box h2 {
+      font-size: 1.8rem;
+      color: #fd7994;
+      margin-bottom: 12px;
+    }
+
+    .story-box p {
+      max-width: 580px;
+      margin: 0 auto;
+      color: #fd7994;
+    }
+
+    /* Call to Action & Footer */
+    .cta-section {
+      text-align: center;
+      padding: 60px 20px;
+      margin-top: 40px;
+    }
+
+    .cta-section h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .cta-section p {
+      color: #6E5A4F;
+      margin-bottom: 24px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.85rem;
+      color: #8C766A;
+      background-color: #FFFDF9;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .footer-links a:hover {
+      color: #FF758F;
+    }
+
+    @media (max-width: 480px) {
+      .navbar {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .hero {
+        padding: 44px 16px;
+      }
+
+      .btn-primary, .btn-secondary {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Navigation Bar -->
+  <header>
+    <nav class="navbar">
+      <a href="#top" class="logo">Sugar Cloud</a>
+      <div class="nav-links">
+        <a href="#treats">Treats</a>
+        <a href="#story">Our Story</a>
+        <a href="#order" class="nav-btn">Order Box</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <img src="Macaron3.png" class="macaron">
+    <div class="container">
+      <span class="badge"> Freshly Baked Daily</span>
+      <h1>Treats baked to make your day sweeter.</h1>
+      <p>Hand-piped macarons, fluffy strawberry cream puffs, and chocolate cookies delivered warm to your door.</p>
+      <div class="hero-buttons">
+        <a href="#order" class="btn-primary">Build a Treat Box</a>
+      </div>
+    </div>
+    <img src="Cookie2.png" class="cookie2">
+    <img src="Cookie1.png" class="cookie">
+  </section>
+
+  <!-- Menu / Treats Section -->
+  <section id="treats" class="section">
+    <div class="container">
+      <h2 class="section-title">Today's Menu</h2>
+      <p class="section-subtitle">Made with no artificial flavors.</p>
+      
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon"><img src="Macaron2.png" alt="macaron"></div>
+          <h3>Macarons</h3>
+          <p>Strawberry flavored crisp shells filled with vanilla bean buttercream.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"><img src="Donut.png" alt="donut"></div>
+          <h3>Donuts</h3>
+          <p>Fluffy donuts dipped in pastel strawberry glaze and rainbow sprinkles.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"><img src="StrawberryMilk.png"  alt="milk"></div>
+          <h3>Berry Milk</h3>
+          <p>Freshly crushed strawberries swirled into creamy oat milk.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"><img src="Cookie2.png"  alt="cookie"></div>
+          <h3>Berry Milk</h3>
+          <p>Freshly baked Choco chip cookie</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story Section -->
+  <section id="story" class="section">
+    <div class="container">
+      <div class="story-box">
+        <h2>Baked in Small Batches</h2>
+        <p>Every pastry is piped, glazed, and packed by hand in our pastel kitchen. Whether you are studying late or celebrating with friends, we box up a little box of happiness just for you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action Section -->
+  <section id="order" class="cta-section">
+    <div class="container">
+      <h2>Ready for a sugar rush?</h2>
+      <p>Pick any 6 treats and get a free sticker sheet in your pastel gift box.</p>
+      <a href="#top" class="btn-primary">Order Your 6-Piece Box — ₹599</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="#treats">Menu</a>
+      <a href="#story">About</a>
+      <a href="#top">Instagram</a>
+      <a href="#top">Contact</a>
+    </div>
+    <p>© 2026 Sugar Cloud Bakery. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
